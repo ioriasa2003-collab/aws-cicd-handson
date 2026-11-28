@@ -1,0 +1,25 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo "Build started"
+      - echo "Commit ID = $CODEBUILD_RESOLVED_SOURCE_VERSION"
+
+  build:
+    commands:
+      - echo "Checking deployment files"
+      - test -f index.html
+      - test -f appspec.yml
+      - test -f scripts/install_dependencies.sh
+      - test -f scripts/start_server.sh
+
+  post_build:
+    commands:
+      - echo "Build completed"
+
+artifacts:
+  files:
+    - index.html
+    - appspec.yml
+    - scripts/**/*
